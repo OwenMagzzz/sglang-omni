@@ -184,6 +184,7 @@ def test_chunked_http_sends_each_chunk_with_its_own_budget(
     ("language", "reference", "hypothesis", "errors", "reference_tokens"),
     [
         ("en", "It's FIVE words right here.", "it's five words", 2, 5),
+        pytest.param("zh", "今天", "今天อากาศดี", 6, 2, id="thai-suffix-on-chinese"),
         ("zh", "今天天气好。", "今天天气好好好", 2, 5),
         ("ja", "今日はいい天気です。", "今日はいい天気", 2, 9),
         ("ko", "오늘 날씨가 좋다.", "오늘 날씨가", 2, 7),
